@@ -1,5 +1,5 @@
 #
-# File: esercizio1.py
+# File: esercizio7.py
 #
 # Author: L.Rossi
 #
