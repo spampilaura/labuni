@@ -1,7 +1,7 @@
 #
 # File: Esercizio8.py
 #
-# Author: L. Rossi
+# Author: L.Rossi
 #
 # Date: 2026/05/19
 #
@@ -9,65 +9,36 @@
 #
 # Description: Gioco dell'impiccato
 #
+import json 
 import random 
-def gioco_impiccato():
-    # Lista di parole possibili per il gioco
-    parole = ["python", "programmazione", "computer", "funzione", "sviluppatore", "tastiera"]
-    
-    # Scelta casuale della parola segreta
-    parola_segreta = random.choice(parole).lower()
-    
-    # Inizializzazione delle lettere indovinate (es. ['_', '_', '_'])
-    lettere_indovinate = ["_"] * len(parola_segreta)
-    
-    # Insieme per tenere traccia delle lettere già provate
-    lettere_tentate = []
-    
-    # Numero massimo di errori consentiti
-    tentativi_rimasti = 6
-    
-    print("=== BENVENUTO AL GIOCO DELL'IMPICCATO ===")
-    
-    # Loop principale del gioco
-    while tentativi_rimasti > 0 and "_" in lettere_indovinate:
-        print(f"\nParola da indovinare: {" ".join(lettere_indovinate)}")
-        print(f"Tentativi rimasti: {tentativi_rimasti}")
-        print(f"Lettere già provate: {", ".join(sorted(lettere_tentate)) if lettere_tentate else "nessuna"}")
-        
-        # Input dell'utente con controllo di validità
-        tentativo = input("Inserisci una lettera: ").lower().strip()
-        
-        if len(tentativo) != 1 or not tentativo.isalpha():
-            print("Per favore, inserisci una sola lettera valida.")
-            continue
-        try: 
-            parole = lettere_tentate.index(tentativo)  
-        except ValueError: 
-            pass
-        else: 
-            print(f"Hai già provato la lettera '{tentativo}'.")
-            continue   
-            
-        # Aggiunge la lettera a quelle tentate
-        lettere_tentate.append(tentativo)
-        
-        # Controllo se la lettera è nella parola
-        if tentativo in parola_segreta:
-            print(f"Ottimo! La lettera '{tentativo}' è presente.")
-            # Aggiorna la visualizzazione della parola
-            for i in range(len(parola_segreta)):
-                if parola_segreta[i] == tentativo:
-                    lettere_indovinate[i] = tentativo
-        else:
-            print(f"Peccato! La lettera '{tentativo}' non è presente.")
-            tentativi_rimasti -= 1
-            
-    # Fine del gioco: controllo della vittoria o della sconfitta
-    print("\n=========================================")
-    if "_" not in lettere_indovinate:
-        print(f"COMPLIMENTI! Hai vinto! La parola era: {parola_segreta.upper()}")
-    else:
-        print(f"GAME OVER! Hai esaurito i tentativi. La parola era: {parola_segreta.upper()}")
-    print("=========================================")
-
-gioco_impiccato()
+print("Questo programma permette di giocare all'impiccato")
+with open("impiccato.json", "r") as file:
+    parole = json.load(file)
+scelta = random.choice(parole).lower() #sceglie una parola random tra la lista di parole che sarà quella che l'utente dovrà indovinare
+alfabeto = "a b c d e f g h i j k l m n o p q r s t u v w y x z"
+print(alfabeto)
+indovina = "_"* len(scelta) #permette di scrivere la parola con _
+print(f"La parola da indovinare è: {indovina}")
+tentativi = 3 
+print("Hai 3 tentativi")
+while tentativi > 0 and indovina != scelta:  
+    a = input("Inserisci la lettera o la parola che vuoi provare: ").lower()
+    if a == scelta: 
+        indovina = scelta
+        break
+    if a not in scelta:
+        tentativi = tentativi -1 # ogni volta che dice una lettera che non c'è togli un tentativo fino, si ha fino a 3 tentativi sbagliati
+        print(f"Hai sbagliato, hai ancora: {tentativi}")
+        print(indovina)
+    else: 
+        print(f"La lettera {a} è presente")
+        for i in range(len(scelta)): # scorre tutte le posizioni della parola da indovinare 
+            if scelta[i] == a: # controlla se la lettera in input corrisponde alla lettera presente nella parola da indovinare in quella posizione
+                indovina = indovina[:i] + a + indovina[i+1:] # sostituisce _ con la lettera indovinata; i : permettono di dividere la stringa per posizione la lettera nella posizione corretta 
+        print(indovina)
+    alfabeto = alfabeto.replace(a, "⨯") # sostituisce la lettera scritta in input con ⨯ cosi che sia "eliminata" e non venga più presa in considerazione tra le lettere in opzione
+    print(alfabeto)
+if indovina == scelta: 
+    print("Hai vinto!!!")
+else: 
+    print("Mi dispiace, hai perso")
