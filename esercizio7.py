@@ -25,7 +25,7 @@ n = int(n)
 print(f"Il numero selezionato è: {n}")
 
 def tabellina(n):
-    for i in range(11): # for da i = 0 a 11, inteso da 0 a 10 perchè range non prende l'ultimo numero inserito
+    while True: # cosi che va all'infinito
         yield i*n # yield viene usato per definire i generatori 
 ''' punto 2) loop che chieda in input di indovinare il valore corrente della tabellina '''
 print("Seconda parte: giochiamo insieme!Ti sarà chiesto di scrivere il risultato di una moltiplicazione della tabellina scelta. Se non vorrai più continuare, scrivi 'esci'.")
@@ -36,13 +36,15 @@ for risultato in tabellina(n): #risultato della tabellina
         risposta = input(f"Quanto fa {i} x {n}?: ")
         if risposta == "esci":
             print("Grazie per aver giocato!")
-            uscita = True 
+            uscita = True
+            break # senno continuerà all'infinito a visualizzare il controllo perchè esci is not digit
         risposta = controllo(risposta) #controllo della risposta
         risposta = int(risposta)
         if risposta == risultato : 
             print("Giusto!")
+            break # senno continuerà all'infinito a chiedere 0xn
         else :
             print("Hai sbagliato. ")
+    i = i+1
     if uscita :
         break 
-    i = i+1
