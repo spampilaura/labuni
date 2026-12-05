@@ -2,5 +2,5 @@ import rubrica
 
 
 rb = rubrica.Rubrica()
-
-print(rb) 
+rb.APRI("rubrica.json")
+print(rb.nome) 
