@@ -1,4 +1,14 @@
-
+#
+# File: esercizio5.py
+#
+# Author: L.Rossi
+#
+# Date: 2026/08/20
+#
+# Version: 1.0
+#
+# Description: Regine
+#
 def stessa_diagonale(x0, y0, x1, y1):
     '''Ritorna Vero se posizioni (x0, y0) e (x1, y1) sono sulla stessa "diagonale"
     '''
