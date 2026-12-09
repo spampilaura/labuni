@@ -28,4 +28,18 @@ class Rubrica:
             mail = input("Mail: ")
 
             # permette di aggiungere al file json gli elementi inseriti nei parametri sopra 
-            self.nome[nome] = { "giorno": giorno, "mese": mese, "età": eta, "sesso": sesso, "mail": mail}
+            self.nome[nome] = { "giorno": giorno, "mese": mese, "età": età, "sesso": sesso, "mail": mail}
+
+    ''' metodo RIMUOVI, permette di rimuovere un elemento '''
+    def RIMUOVI(self): 
+        # come per AGGIUNGI, bisogna controllare che la rubrica sia aperta 
+        if self.aperta == False: 
+            print("La rubrica è vuota")
+        else: 
+            # chiediamo quale contatto si voglia rimuovere
+            nome = input("Quale contatto vuoi rimuovere? ")
+            if nome in self.nome: 
+                del self.nome[nome] # se l'input è all'interno del dizionario allora viene rimosso (con l'elemento: del)
+                print(f"Il contatto {nome.upper()} è stato rimosso") # se l'input è all'interno del dizionario allora viene rimosso (con l'elemento: pass)
+            else: 
+                print(f"il contatto {nome.upper()} non esiste in rubrica")

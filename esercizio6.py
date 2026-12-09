@@ -17,3 +17,5 @@ rb.APRI("rubrica.json") # richiama il metodo APRI del file rubrica.py e apre il 
 print(rb.nome) # contiene tutti i contatti letti dal file 
 rb.AGGIUNGI() # richiama il metodo AGGIUNGI del file rubrica.py
 print(rb.nome)
+rb.RIMUOVI() # richiama il metodo RIMUOVI del file rubrica.py
+print(rb.nome)
