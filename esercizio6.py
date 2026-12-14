@@ -19,3 +19,5 @@ rb.AGGIUNGI() # richiama il metodo AGGIUNGI del file rubrica.py
 print(rb.nome)
 rb.RIMUOVI() # richiama il metodo RIMUOVI del file rubrica.py
 print(rb.nome)
+rb.SALVA("rubrica.txt")
+rb.STAMPA()
